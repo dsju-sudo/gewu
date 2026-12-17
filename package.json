@@ -1,0 +1,25 @@
+{
+  "name": "gewu",
+  "version": "4.4.0",
+  "private": true,
+  "description": "格物：课件学习页面。左边分小节讲解，右边可折叠的问答卡片；可接入任意大模型 API、ChatGPT / Antigravity 订阅，或在 Claude 里发布成 artifact。",
+  "license": "MIT",
+  "scripts": {
+    "build": "python3 build.py",
+    "test": "node test/run_all.js"
+  },
+  "dependencies": {
+    "html2canvas": "1.4.1",
+    "jspdf": "2.5.1",
+    "jszip": "3.10.1",
+    "mathjax": "3.2.2",
+    "pdfjs-dist": "3.11.174"
+  },
+  "devDependencies": {
+    "docx": "9.8.1",
+    "pdf-lib": "1.17.1",
+    "playwright": "1.63.0",
+    "pptxgenjs": "4.0.1",
+    "sharp": "0.35.4"
+  }
+}

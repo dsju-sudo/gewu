@@ -1,0 +1,60 @@
+<input type="file" id="qImgIn" accept="image/*" hidden>
+<input type="file" id="bakFile" accept=".json,application/json" hidden>
+<div class="modal" id="apiM"><div class="dlg wide">
+ <h2>AI 设置</h2>
+ <div class="eng" id="engRow" hidden>
+  <button type="button" data-e="claude"><b>内置 Claude</b><span>在 Claude 里打开时用，什么都不用填</span></button>
+  <button type="button" data-e="api"><b>自己的接口</b><span>DeepSeek、Gemini、OpenAI、本地模型……</span></button>
+ </div>
+ <p class="note" id="engNote"></p>
+ <div id="apiForm">
+  <p class="note">密钥只保存在这个浏览器里；请求从你的浏览器直接发给对应的接口，不经过别的服务器。</p>
+  <div class="presets" id="presetBar"></div>
+  <div class="grid2">
+   <div class="field"><label>接口协议</label>
+    <select id="apiFormat">
+     <option value="openai">OpenAI 兼容格式（DeepSeek、硅基流动、各种中转站、Ollama）</option>
+     <option value="anthropic">Anthropic Claude 官方格式（/v1/messages）</option>
+     <option value="gemini">Google Gemini 官方格式（v1beta）</option>
+    </select></div>
+   <div class="field"><label>配置方案（可以存多套，随时切换）</label>
+    <div class="rowx"><select id="profileSel"></select><button type="button" id="profileAdd" title="再存一套接口配置">＋ 新建</button><button type="button" id="profileDel" title="删掉现在这一套">删</button></div></div>
+  </div>
+  <div class="field"><label><span>接口地址（Base URL）</span><small class="note" id="urlPreview"></small></label>
+   <input type="text" id="apiBase" placeholder="例如 https://api.deepseek.com 或 https://api.openai.com/v1" autocomplete="off" spellcheck="false"></div>
+  <div class="field"><label><span>API Key（本地 Ollama 可以留空）</span><button type="button" id="keyVis" class="mini">显示 / 隐藏</button></label>
+   <input type="password" id="apiKey" placeholder="sk-…" autocomplete="off" spellcheck="false"><small class="keyhint" id="keyHint" role="status" hidden></small></div>
+  <div class="grid2">
+   <div class="field"><label><span>主模型（讲解和答疑）</span><button type="button" id="fetchModels" class="mini">拉取模型列表</button></label>
+    <div class="mpick"><input type="text" id="apiModel" placeholder="模型名，点一下就能从列表里选" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false"><button type="button" class="mparr" tabindex="-1" aria-label="展开模型列表">▾</button><div class="mplist" role="listbox" hidden></div></div></div>
+   <div class="field"><label><span>识图模型（可选，留空就用主模型）</span></label>
+    <div class="mpick"><input type="text" id="apiVision" placeholder="主模型看不了图时，填一个能看图的" autocomplete="off" spellcheck="false" role="combobox" aria-autocomplete="list" aria-expanded="false"><button type="button" class="mparr" tabindex="-1" aria-label="展开模型列表">▾</button><div class="mplist" role="listbox" hidden></div></div></div>
+  </div>
+  <label class="opt"><input type="checkbox" id="apiImgs"> <span>讲解和答疑时附带课件截图（模型能看图时建议开着，公式和图表读得最准）</span></label>
+  <label class="opt"><input type="checkbox" id="apiBg"> <span>导入后，在后台把每一页的公式转写成文字（要用能看图的模型，会多花一些额度；不开也能照着截图讲）</span></label>
+ </div>
+ <div id="apiMsg"></div>
+ <div class="row"><button id="apiTest" type="button">测试连接</button><span class="sp"></span><button id="apiClose" type="button">关闭</button><button id="apiSave" type="button" class="pri">保存设置</button></div>
+</div></div>
+<div class="modal" id="pedM"><div class="dlg">
+ <h2>讲法</h2>
+ <div class="field"><label>讲解深浅</label>
+  <select id="pedDepth">
+   <option value="gentle">从零讲起：从定义讲，补齐前置知识，每一步都写出依据</option>
+   <option value="standard">标准精读：核心推导完整展开，简单的运算和铺垫带过</option>
+   <option value="advanced">进阶深挖：讲本质、直觉、边界情况、反例和前后联系</option>
+  </select></div>
+ <div class="field"><label>学科类型</label>
+  <select id="pedKind">
+   <option value="auto">自动（按课件所属的科目来讲）</option>
+   <option value="stem">数理类（数学、物理、力学、统计）</option>
+   <option value="cs">计算机与工程（算法、AI、电子、控制）</option>
+   <option value="biomed">化学、生物、医学</option>
+   <option value="econ">经济、管理、法律、社科</option>
+   <option value="hum">人文与语言（文学、历史、哲学、外语）</option>
+  </select></div>
+ <div class="field"><label>额外要求（可选）</label>
+  <textarea id="pedCustom" rows="3" placeholder="比如：我在准备期末考试，请指出容易错的地方；专业名词第一次出现时附上英文。"></textarea></div>
+ <p class="note">只影响之后新讲的小节和新问的问题。已经讲好的不会变；想换讲法，点那一节下面的“重讲这一小节”。</p>
+ <div class="row"><span class="sp"></span><button id="pedClose">取消</button><button id="pedSave" class="pri">保存</button></div>
+</div></div>

@@ -1,0 +1,18 @@
+#!/usr/bin/env python3
+# 测试用的假 agy：按官方文档的 stream-json 格式输出，先说一句旁白、调用读文件工具，再给出讲解。
+import sys, json, os, pathlib, time
+a = sys.argv[1:]
+if a == ['--version']: print('agy 9.9.9 (fake)'); sys.exit(0)
+if a == ['models']: print('MODEL              DESCRIPTION\ngemini-4-neon      default\ngemini-4-carbon    fast'); sys.exit(0)
+log = pathlib.Path(os.environ['FAKE_AGY_LOG'])
+task = pathlib.Path('任务.md')
+imgs = sorted(p.name for p in pathlib.Path('.').glob('图*.jpg'))
+log.write_text(json.dumps({'argv': a, 'cwd': os.getcwd(), 'task_head': task.read_text(encoding='utf-8')[:400] if task.exists() else None, 'task_len': len(task.read_text(encoding='utf-8')) if task.exists() else 0, 'imgs': imgs}, ensure_ascii=False))
+def emit(o): print(json.dumps(o, ensure_ascii=False), flush=True)
+emit({'event': 'init', 'init': {'cwd': os.getcwd(), 'tools': ['view_file'], 'permission_mode': 'request-review'}})
+emit({'event': 'step_update', 'step_update': {'step_index': 1, 'state': 'DONE', 'step_type': 'agent_response', 'text_delta': '我先读取任务文件。'}})
+emit({'event': 'step_update', 'step_update': {'step_index': 2, 'state': 'DONE', 'step_type': 'tool', 'tool_name': 'view_file'}})
+body = "## 波函数的统计诠释\n\n$|\\psi(x)|^2$ 是在 $x$ 处找到粒子的概率密度（来自 Antigravity）。\n\n===问题===\nQ: 为什么要取模平方？\nQ: 归一化是什么意思？\n===已讲===\n$\\psi$：波函数\n"
+for i in range(0, len(body), 20):
+    emit({'event': 'step_update', 'step_update': {'step_index': 3, 'state': 'ACTIVE', 'step_type': 'agent_response', 'text_delta': body[i:i+20]}}); time.sleep(0.02)
+emit({'event': 'result', 'result': {'status': 'SUCCESS', 'response': '我先读取任务文件。' + body, 'num_turns': 1}})

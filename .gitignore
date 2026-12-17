@@ -1,0 +1,26 @@
+# 依赖和构建产物（构建好的文件放在 GitHub Releases 里）
+node_modules/
+dist/
+
+# 自己的资料包（可能有版权，不要公开）：构建时用 python build.py --packs packs-private
+packs-private/
+
+# 学习记录备份、截图、测试截图
+*.gewu.json
+!test/fx/*.gewu.json
+test/shots/
+tools/demo/out/
+*.png
+!docs/*.png
+
+# 编辑器和系统文件
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# 密钥：任何时候都不要提交
+.env
+*.key

@@ -1,0 +1,43 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><style>
+@page{size:1280px 720px;margin:0}
+body{margin:0;font-family:"Noto Sans CJK SC","Noto Sans SC",sans-serif;color:#1d2230}
+.s{width:1280px;height:720px;box-sizing:border-box;padding:56px 80px;page-break-after:always;position:relative;background:#fff}
+.s:last-child{page-break-after:auto}
+.top{font-size:18px;color:#8a8f99;letter-spacing:.1em}
+h1{font-size:44px;margin:14px 0 26px;border-left:8px solid #b8301c;padding-left:18px}
+p,li{font-size:25px;line-height:1.7;margin:8px 0}
+.row{display:flex;gap:50px;align-items:center}
+.box{border:2px solid #e3e5ea;border-radius:14px;padding:18px 26px;background:#fafbfc}
+.box mjx-container{font-size:150%!important}
+mjx-container{font-size:112%}
+.pg{position:absolute;right:60px;bottom:34px;color:#aab;font-size:18px}
+</style></head><body>
+<div class="s"><div class="top">量子力学 · 第二章</div><h1>2.1 一维无限深势阱：模型</h1>
+<div class="row"><div style="flex:1">
+<p>质量为 $m$ 的粒子只能在 $x$ 轴上运动，势能为</p>
+<div class="box">$$V(x)=\begin{cases}0,&amp;0&lt;x&lt;a\\[4pt]\infty,&amp;x\le0\ \text{或}\ x\ge a\end{cases}$$</div>
+<p>势能无穷大的区域，粒子不可能出现：</p>
+<div class="box">$$\psi(x)=0\qquad(x\le0\ \text{或}\ x\ge a)$$</div>
+</div>
+<svg width="380" height="330" viewBox="0 0 380 330"><line x1="40" y1="290" x2="350" y2="290" stroke="#1d2230" stroke-width="3"/>
+<line x1="100" y1="30" x2="100" y2="290" stroke="#b8301c" stroke-width="6"/><line x1="290" y1="30" x2="290" y2="290" stroke="#b8301c" stroke-width="6"/>
+<rect x="40" y="30" width="60" height="260" fill="#b8301c" opacity=".12"/><rect x="290" y="30" width="60" height="260" fill="#b8301c" opacity=".12"/>
+<text x="92" y="318" font-size="22">0</text><text x="283" y="318" font-size="22">a</text><text x="160" y="250" font-size="24">V = 0</text>
+<text x="44" y="22" font-size="20">V = ∞</text><text x="296" y="22" font-size="20">V = ∞</text><text x="352" y="296" font-size="22">x</text></svg>
+</div><div class="pg">1</div></div>
+
+<div class="s"><div class="top">量子力学 · 第二章</div><h1>2.2 定态薛定谔方程与通解</h1>
+<p>定态薛定谔方程：</p><div class="box">$$-\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2}+V(x)\,\psi=E\,\psi$$</div>
+<p>阱内 $V=0$，记 $k=\sqrt{2mE}/\hbar$，方程化为</p><div class="box">$$\frac{d^2\psi}{dx^2}=-k^2\psi\quad\Longrightarrow\quad\psi(x)=A\sin kx+B\cos kx$$</div>
+<p>边界条件 $\psi(0)=\psi(a)=0$ 给出 $B=0$，$\sin ka=0$。</p><div class="pg">2</div></div>
+
+<div class="s"><div class="top">量子力学 · 第二章</div><h1>2.3 能级与归一化波函数</h1>
+<div class="row"><div style="flex:1">
+<p>由 $ka=n\pi$：</p><div class="box">$$E_n=\frac{n^2\pi^2\hbar^2}{2ma^2},\qquad n=1,2,3,\dots$$</div>
+<p>归一化 $\int_0^a|\psi|^2dx=1$：</p><div class="box">$$\psi_n(x)=\sqrt{\frac{2}{a}}\,\sin\frac{n\pi x}{a}$$</div></div>
+<svg width="380" height="300" viewBox="0 0 380 300"><line x1="30" y1="150" x2="360" y2="150" stroke="#aab" stroke-width="2"/>
+<path d="M40 150 Q 195 10 350 150" fill="none" stroke="#b8301c" stroke-width="4"/><path d="M40 150 Q 117 30 195 150 T 350 150" fill="none" stroke="#1d5fb8" stroke-width="4"/>
+<text x="250" y="40" font-size="22" fill="#b8301c">ψ₁</text><text x="70" y="270" font-size="22" fill="#1d5fb8">ψ₂</text></svg></div>
+<div class="pg">3</div></div>
+<script>window.MathJax={tex:{inlineMath:[['$','$']]},svg:{fontCache:'global'}};</script>
+</body></html>

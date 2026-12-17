@@ -1,0 +1,50 @@
+<div class="modal" id="gwSub" role="dialog" aria-modal="true" aria-labelledby="modeTitle">
+ <div class="dlg gwSettings">
+  <div class="gwTop"><h2 id="modeTitle">订阅 · 网页版</h2><button id="gwSubClose" class="gwClose" aria-label="关闭">×</button></div>
+  <p class="gwHint" id="gwIntro">资料在本地分节。点讲解、追问或转写时，才使用你选择的方式。</p>
+  <div id="gwMethods"></div>
+  <section id="gwAccount" hidden>
+   <div class="gwLine"><strong id="gwWho">ChatGPT 账号</strong><a href="https://chatgpt.com/settings/usage" target="_blank" rel="noopener noreferrer">管理用量 ↗</a></div>
+   <p class="gwHint" id="gwPlan"></p>
+   <div class="gwLine" id="gwProfilesRow" hidden><label for="gwProfiles">账号</label><select id="gwProfiles"></select><button id="gwChange">切换</button></div>
+   <div class="gwLine" id="gwModelsRow" hidden><label for="gwModels">模型</label><select id="gwModels"></select><button id="gwReload">刷新</button></div>
+   <div class="gwLine"><button class="gwSign" id="gwSign">Continue with ChatGPT</button><button id="gwSignout" hidden>退出账号</button><button id="gwAdd" hidden>添加账号</button></div>
+   <button type="button" class="mini" id="gwStopLogin" hidden>取消等待</button><p class="gwHint" id="gwNotice" role="status"></p>
+  </section>
+  <section id="gwAgy" hidden>
+   <p class="gwHint" id="gwAgyInfo" role="status"></p>
+   <div class="gwLine" id="gwAgyModelsRow" hidden><label for="gwAgyModels">模型</label><select id="gwAgyModels"></select><button id="gwAgyReload">重新检查</button></div>
+   <p class="gwHint">还没装的话：打开 PowerShell，运行 <code>irm https://antigravity.google/cli/install.ps1 | iex</code> 安装 Antigravity CLI（和 Antigravity 桌面应用是两个东西，账号通用），再新开一个窗口运行一次 <code>agy</code> 登录。装好后点“重新检查”。</p>
+  </section>
+  <div id="gwWebChoice"><label for="webTarget">常用对话</label><select id="webTarget"></select></div>
+  <label class="gwCheck" id="previewChoice"><input type="checkbox" id="gwReview"><span>每次发送前预览文字和图片</span></label>
+  <div class="gwLine gwEnd"><button id="gwCancel">取消</button><button id="gwApply" class="pri">保存设置</button></div>
+ </div>
+</div>
+<div class="modal" id="gwTransfer" role="dialog" aria-modal="true" aria-labelledby="gwTitle">
+ <div class="dlg gwBox">
+  <div class="gwTop"><div class="gwKicker">格物　/　<span id="gwKind">本节讲解</span></div><button id="gwDismiss" class="gwClose" aria-label="取消任务">×</button></div>
+  <h2 id="gwTitle">把问题带到对话里</h2>
+  <div class="gwWarn" role="status" id="gwFail" hidden></div>
+  <button id="gwLoginNow" class="gwSign" hidden>连接 ChatGPT</button>
+  <div id="gwTargetRow" class="gwLine"><label for="gwTarget">常用对话</label><select id="gwTarget"></select></div>
+  <p class="gwHint" id="gwExplain"></p>
+  <details id="gwPeek"><summary id="gwSize">查看内容</summary><textarea aria-label="任务全文" id="gwPrompt" rows="6" readonly spellcheck="false"></textarea></details>
+  <div id="gwImages" hidden></div>
+  <div class="gwLine" id="gwActions">
+   <button id="gwCopy" class="pri">复制任务</button><button id="gwOpen">打开对话 ↗</button>
+   <button id="gwTxt">保存任务 TXT</button><button id="gwSheet" hidden>含图 PDF</button>
+  </div>
+  <div id="gwIn">
+   <div class="gwLine gwReturn"><label for="gwAnswer">粘贴模型的完整回复</label><button id="gwPick" class="mini">读入回复文件</button><input hidden id="gwReader" type="file" accept=".txt,.md,.markdown,.json,text/plain,text/markdown,application/json"></div>
+   <textarea id="gwAnswer" spellcheck="false" placeholder="粘贴回复，或把 .md / .txt 文件拖到这里。公式请保留原始标记。"></textarea>
+  </div>
+  <div class="gwLine gwEnd"><small id="gwInfo" role="status" aria-live="polite"></small><button id="gwStop">取消</button><button class="pri" id="gwOK">放入格物</button></div>
+ </div>
+</div>
+<div class="modal" id="gwWelcome" role="dialog" aria-modal="true" aria-labelledby="gwConnected"><div class="dlg">
+ <h2 id="gwConnected">已启用 ChatGPT 套餐</h2>
+ <p>讲解、问答和转写会用到你的 ChatGPT 套餐额度。如果你允许应用使用额外点数，也可能消耗点数。你可以在 ChatGPT 设置里查看用量和调整限制。</p>
+ <div class="gwLine"><a href="https://chatgpt.com/settings/usage" target="_blank" rel="noopener noreferrer">管理用量 ↗</a><span class="sp"></span><button class="pri" id="gwGot">知道了</button></div>
+</div></div>
+

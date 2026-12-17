@@ -1,0 +1,18 @@
+{
+ "packs": [
+  {
+   "id": "sample-well",
+   "ver": 1,
+   "title": "示例资料包：一维无限深势阱（自编讲义 · 4 节）",
+   "subject": "量子力学",
+   "subjectMatch": "量子"
+  },
+  {
+   "id": "sample-gas",
+   "ver": 1,
+   "title": "示例资料包：理想气体的内能与热容（自编讲义 · 3 节）",
+   "subject": "热力学与统计物理",
+   "subjectMatch": "热|统计"
+  }
+ ]
+}

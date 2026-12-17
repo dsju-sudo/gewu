@@ -1,0 +1,76 @@
+/* ---- v4: AI settings, how to teach, the original pages beside the lesson, pictures in questions ---- */
+[hidden]{display:none!important}
+#apiBtn{display:inline-flex;align-items:center;gap:7px;white-space:nowrap}
+.adot{width:8px;height:8px;border-radius:50%;background:var(--mute);flex:none}.adot.ok{background:#2a9d6a}.adot.no{background:var(--red)}
+header button.act{border-color:var(--red);color:var(--red)}
+.field{display:grid;gap:5px;margin:10px 0}
+.field>label{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;font-weight:500;flex-wrap:wrap}
+.field input[type=text],.field input[type=password],.field input[type=number],.field select,.field textarea{width:100%;padding:8px 11px;border:1px solid var(--line);border-radius:9px;background:var(--paper);color:var(--ink);font-size:16px;min-height:42px}
+.field textarea{resize:vertical;min-height:74px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+.rowx{display:flex;gap:6px}.rowx select{flex:1}.rowx button{white-space:nowrap}
+button.mini{min-height:26px;padding:0 9px;font-size:12.5px;border-radius:7px;font-weight:400}
+.presets{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 4px}
+.presets button{min-height:30px;padding:2px 11px;font-size:13px;border-radius:16px}
+.presets button:hover{border-color:var(--red);color:var(--red)}
+.eng{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:4px 0 8px}
+.eng button{text-align:left;padding:10px 14px;line-height:1.45}
+.eng button b{display:block;font-size:16px}.eng button span{font-size:13px;color:var(--mute)}
+.eng button.on{border-color:var(--red);background:var(--redsoft)}
+.okmsg{background:color-mix(in srgb,#2a9d6a 13%,transparent);border:1px solid #2a9d6a;border-radius:9px;padding:9px 12px;margin:10px 0;font-size:14px;overflow-wrap:anywhere}
+#apiMsg .err{font-weight:400;font-size:14px;overflow-wrap:anywhere}
+#apiM .opt,#pedM .opt{border-bottom:0;min-height:36px;font-size:14.5px;align-items:flex-start}#apiM .opt input{margin-top:3px}
+#shotBar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;padding:8px 12px;border:1px solid var(--red);border-radius:10px;background:var(--redsoft)}#shotBar[hidden]{display:none}
+.tocpick{max-height:230px;overflow:auto;border:1px solid var(--line);border-radius:9px;padding:6px 10px;display:grid;gap:2px}
+.tocpick label{display:flex;gap:8px;align-items:flex-start;font-size:14px;min-height:28px;cursor:pointer;font-weight:400}
+.tocpick input{width:16px;height:16px;margin-top:4px;accent-color:var(--red);flex:none}
+.hero .need{border:1px solid var(--red);background:var(--redsoft);border-radius:12px;padding:12px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;color:var(--ink)}
+.hero .need span{flex:1;min-width:14em}
+#leftCol{display:flex;flex-direction:column;min-height:0}
+#left{flex:1;min-height:0}
+#orig{display:none;flex:none;flex-direction:column;height:var(--oh,44%);min-height:150px;max-height:80%;background:color-mix(in srgb,var(--line) 45%,var(--paper))}
+#orig.on{display:flex}
+.obar{display:flex;align-items:center;gap:6px;padding:6px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap;font-size:14px;background:var(--paper)}
+.obar button{min-height:32px;padding:2px 10px;font-size:13.5px;white-space:nowrap}
+.obar select{min-height:32px;padding:2px 8px;border:1px solid var(--line);border-radius:8px;background:var(--paper);color:var(--ink);font-size:14px;max-width:44%}
+.obar button.act{border-color:var(--red);color:var(--red);background:var(--redsoft)}
+.obar .fsz button{border:0;border-radius:0}.obar .fsz button+button{border-left:1px solid var(--line)}
+#origStage{flex:1;overflow:auto;padding:12px;min-height:0}
+.opage{position:relative;margin:0 auto 10px;box-shadow:0 2px 14px rgba(0,0,0,.2);background:#fff;line-height:0}
+.opage img{width:100%;height:auto;display:block;user-select:none;-webkit-user-drag:none}
+#cropMask{position:absolute;inset:0;display:none;cursor:crosshair;touch-action:none;background:rgba(20,20,24,.1)}#cropMask.on{display:block}
+#cropRect{position:absolute;display:none;border:2px solid var(--red);background:rgba(207,58,36,.16)}
+.ocard{max-width:760px;margin:0 auto;background:var(--card);color:var(--cink);border:1px solid var(--cline);border-radius:10px;padding:12px 18px;font:15.5px/1.8 "Noto Serif SC","Songti SC","SimSun",serif;overflow-wrap:anywhere}
+.ocard.raw{white-space:pre-wrap;font-size:14px}
+.ocard>*:first-child{margin-top:0}.ocard>*:last-child{margin-bottom:0}
+.ocard mjx-container[display=true]{overflow-x:auto;overflow-y:hidden}
+.otxt{max-width:760px;margin:0 auto;font-size:14px}.otxt summary{cursor:pointer;color:var(--mute);padding:4px 0}
+.opad{max-width:760px;margin:0 auto;padding:16px 6px}
+#origRz{flex:none;height:7px;cursor:row-resize;background:var(--line);touch-action:none}#origRz:hover{background:var(--red)}
+.opill{margin-left:10px;min-height:0;height:20px;line-height:18px;padding:0 9px;font-size:12px;border-radius:10px;color:var(--mute);letter-spacing:0;font-weight:400;vertical-align:middle}.opill:hover{color:var(--red)}
+.qimg{display:block;max-width:100%;max-height:150px;border-radius:6px;margin:6px 0 2px;border:1px solid var(--cline);cursor:zoom-in;background:#fff}
+.qimg.big{max-height:none;cursor:zoom-out}
+.quote .qimg{max-height:110px;cursor:default}
+.x-q img{max-width:62%;max-height:240px;display:block;margin:4px 0;border:1px solid #e3e0d8}
+@media(max-width:900px){.grid2,.eng{grid-template-columns:1fr}main[data-tab=right] #leftCol{display:none}.obar select{max-width:60%}
+ header{gap:6px;padding:6px 10px}header>button,header .fsz button{min-height:34px;padding:4px 9px;font-size:14px}.seal{width:32px;height:32px;font-size:13px}#sessBtn{font-size:15.5px}}
+/* the bar holds more buttons than before: between 901 and 1500px they sit a little closer and the record's name gives way first, so the bar stays one row */
+#apiLab{max-width:10.5em;overflow:hidden;text-overflow:ellipsis}
+@media(min-width:901px){#sessBtn{max-width:max(150px,calc(100vw - 860px))}}
+@media(min-width:901px) and (max-width:1500px){header{gap:7px;padding:8px 12px}header>button:not(#sessBtn){padding-left:10px;padding-right:10px}header .fsz button{padding-left:9px;padding-right:9px}}
+
+/* model boxes: a list of every model the endpoint offers, newest first, not cut down to what is already typed */
+.mpick{position:relative}
+.mpick input{padding-right:40px!important}
+.mparr{position:absolute;right:5px;top:5px;width:32px;height:32px;border:0;border-radius:7px;background:none;color:var(--mute);font-size:15px;line-height:1;padding:0;cursor:pointer}
+.mparr:hover{color:var(--ink);background:light-dark(#efeee8,#25272c)}
+.mplist{margin-top:5px;max-height:min(300px,42vh);overflow:auto;overscroll-behavior:contain;background:var(--paper);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 22px rgba(0,0,0,.14);padding:4px}
+.mplist .mh{position:sticky;top:-4px;z-index:1;background:var(--paper);font-size:12px;color:var(--mute);padding:8px 10px 5px}
+.mplist .mi{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:7px 10px;border-radius:7px;cursor:pointer;font-size:15px;word-break:break-all}
+.mplist .mi small{flex:none;color:var(--mute);font-size:12px}
+.mplist .mi:hover,.mplist .mi.kb{background:light-dark(#efeee8,#25272c)}
+.mplist .mi.cur{color:var(--red);font-weight:600}
+.mplist .mi.oth{opacity:.62}
+.mplist .me{padding:10px 12px;font-size:13px;line-height:1.65;color:var(--mute)}
+.grid2{align-items:start}.grid2 .field>label{min-height:28px}/* an open model list makes its column taller; the other column keeps its place */
+.keyhint{color:var(--red);font-size:13px;line-height:1.55}
